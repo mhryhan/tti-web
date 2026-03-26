@@ -1,0 +1,37 @@
+<%- include('../../partials/admin-layout') %>
+
+<div class="portal-header"><h1>🏛️ Departments</h1><p>Manage homepage department cards</p></div>
+
+<div style="display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start;">
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Icon</th><th>Name</th><th>Course Count</th><th>Actions</th></tr></thead>
+      <tbody>
+      <% departments.forEach(d=>{ %>
+      <tr>
+        <td style="font-size:24px;"><%= d.icon %></td>
+        <td><strong><%= d.name %></strong></td>
+        <td><%= d.count %></td>
+        <td>
+          <form method="POST" action="/admin/cms/departments/<%= d.id %>/delete" data-confirm="Delete this department?">
+            <button class="btn-sm danger">🗑 Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px;position:sticky;top:80px;">
+    <h3 style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:18px;">➕ Add Department</h3>
+    <form method="POST" action="/admin/cms/departments/add">
+      <div class="form-group"><label>Icon (emoji)</label><input type="text" name="icon" required placeholder="💻"></div>
+      <div class="form-group"><label>Department Name</label><input type="text" name="name" required placeholder="Web & Software Dev"></div>
+      <div class="form-group"><label>Course Count</label><input type="number" name="count" value="0"></div>
+      <button type="submit" class="btn-save" style="width:100%;">Add Department</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../../partials/admin-end') %>

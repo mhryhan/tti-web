@@ -1,0 +1,37 @@
+<%- include('../partials/student-layout') %>
+
+<div class="portal-header"><h1>🎥 Live Sessions</h1><p>Join your scheduled online classes</p></div>
+
+<% if(sessions.length===0){ %>
+<div style="text-align:center;padding:60px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:16px;">
+  <div style="font-size:52px;margin-bottom:14px;">📅</div>
+  <h3 style="font-family:'Syne',sans-serif;margin-bottom:8px;">No Sessions Scheduled</h3>
+  <p style="color:#64748b;">Your instructors haven't scheduled any live sessions yet.</p>
+</div>
+<% } else { %>
+<% sessions.forEach(s=>{ const isPast=new Date(s.scheduledAt)<new Date(); %>
+<div class="session-card" style="<%= isPast?'opacity:.6':'' %>">
+  <div style="flex:1;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+      <% if(s.course){ %><span style="font-size:20px;"><%= s.course.icon %></span><% } %>
+      <span class="session-date" style="margin:0;">📅 <%= new Date(s.scheduledAt).toLocaleString('en-BD',{weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}) %></span>
+      <span class="badge <%= isPast?'badge-gray':'badge-green' %>"><%= isPast?'Completed':'Upcoming' %></span>
+    </div>
+    <div class="session-title"><%= s.title %></div>
+    <div class="session-desc"><%= s.description %></div>
+    <div style="font-size:12px;color:#64748b;margin-top:8px;">
+      <% if(s.course){ %>📚 <%= s.course.title %> &nbsp;·&nbsp; <% } %>
+      <% if(s.instructor){ %>👨‍🏫 <%= s.instructor.name %> &nbsp;·&nbsp; <% } %>
+      ⏱ <%= s.duration %>
+    </div>
+  </div>
+  <% if(!isPast){ %>
+  <a href="<%= s.meetLink %>" target="_blank" class="btn-join">🔴 Join Now</a>
+  <% } else { %>
+  <span style="font-size:13px;color:#64748b;">Session ended</span>
+  <% } %>
+</div>
+<% }) %>
+<% } %>
+
+<%- include('../partials/portal-end') %>

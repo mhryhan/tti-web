@@ -1,0 +1,66 @@
+<%- include('../partials/admin-layout') %>
+
+<div class="page-header">
+  <h1>Good day, <%= session.userName %> 👋</h1>
+  <p>Here's what's happening at TTI today.</p>
+</div>
+
+<div class="stats-grid">
+  <a href="/admin/students" class="stat-card"><div class="stat-icon">🎓</div><div class="stat-num"><%= stats.students %></div><div class="stat-label">Total Students</div></a>
+  <a href="/admin/instructors" class="stat-card"><div class="stat-icon">👨‍🏫</div><div class="stat-num"><%= stats.instructors %></div><div class="stat-label">Instructors</div></a>
+  <a href="/admin/courses" class="stat-card"><div class="stat-icon">📚</div><div class="stat-num"><%= stats.courses %></div><div class="stat-label">Courses</div></a>
+  <a href="/admin/enrollments" class="stat-card warn"><div class="stat-icon">📋</div><div class="stat-num"><%= stats.pending %></div><div class="stat-label">Pending Enrollments</div></a>
+  <a href="/admin/instructors" class="stat-card <%= stats.pendingInstructors>0?'alert':'' %>"><div class="stat-icon">⏳</div><div class="stat-num"><%= stats.pendingInstructors %></div><div class="stat-label">Pending Instructors</div></a>
+  <a href="/admin/messages" class="stat-card"><div class="stat-icon">✉️</div><div class="stat-num"><%= stats.messages %></div><div class="stat-label">Messages</div></a>
+</div>
+
+<h2 style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:16px;letter-spacing:-.02em;">Quick Actions</h2>
+<div class="quick-grid" style="margin-bottom:32px;">
+  <a href="/admin/enrollments" class="quick-card hl"><div class="qc-icon">📋</div><div class="qc-title">Review Enrollments</div><div class="qc-desc">Approve or reject pending requests</div></a>
+  <a href="/admin/instructors" class="quick-card"><div class="qc-icon">👨‍🏫</div><div class="qc-title">Approve Instructors</div><div class="qc-desc">Review new instructor applications</div></a>
+  <a href="/admin/courses" class="quick-card"><div class="qc-icon">📚</div><div class="qc-title">Manage Courses</div><div class="qc-desc">Publish, feature or remove courses</div></a>
+  <a href="/admin/settings" class="quick-card"><div class="qc-icon">⚙️</div><div class="qc-title">Site Settings</div><div class="qc-desc">Edit contact info, social links, hero</div></a>
+  <a href="/admin/messages" class="quick-card"><div class="qc-icon">✉️</div><div class="qc-title">Contact Messages</div><div class="qc-desc">View enquiries from visitors</div></a>
+  <a href="/" target="_blank" class="quick-card"><div class="qc-icon">🌐</div><div class="qc-title">View Live Site</div><div class="qc-desc">See the public-facing website</div></a>
+</div>
+
+<% if(pendingEnrollments.length){ %>
+<h2 style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:16px;">⚠️ Pending Enrollments</h2>
+<div class="table-card" style="margin-bottom:28px;">
+  <table>
+    <thead><tr><th>Student</th><th>Course</th><th>Requested</th><th>Actions</th></tr></thead>
+    <tbody>
+    <% pendingEnrollments.forEach(e=>{ %>
+    <tr>
+      <td><strong><%= e.student?.name||e.studentName %></strong><br><span style="font-size:12px;color:var(--slate)"><%= e.student?.email||'' %></span></td>
+      <td><%= e.course?.icon %> <strong><%= e.course?.title||e.courseName %></strong></td>
+      <td style="color:var(--slate)"><%= e.createdAt %></td>
+      <td style="display:flex;gap:6px;">
+        <form method="POST" action="/admin/enrollments/<%= e.id %>/approve"><button class="btn-sm success">✓ Approve</button></form>
+        <form method="POST" action="/admin/enrollments/<%= e.id %>/reject"><button class="btn-sm danger">✗ Reject</button></form>
+      </td>
+    </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+
+<h2 style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--ink);margin-bottom:16px;">Recent Students</h2>
+<div class="table-card">
+  <table>
+    <thead><tr><th>Name</th><th>Email</th><th>Enrolled</th><th>Joined</th></tr></thead>
+    <tbody>
+    <% recentStudents.forEach(s=>{ %>
+    <tr>
+      <td><div style="display:flex;align-items:center;gap:10px;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#1d4ed8,#0891b2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0;"><%= s.name.charAt(0) %></div><strong><%= s.name %></strong></div></td>
+      <td style="color:var(--slate)"><%= s.email %></td>
+      <td><span class="badge badge-blue"><%= s.enrolledCourses.length %> courses</span></td>
+      <td style="color:var(--slate)"><%= s.createdAt %></td>
+    </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/admin-end') %>

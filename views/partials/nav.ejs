@@ -1,0 +1,60 @@
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <div class="logo-mark">TTI</div>
+      <div class="logo-text">
+        <strong>Technical Training</strong>
+        <span>Institute · LMS</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="/" class="<%= typeof currentPath!=='undefined'&&currentPath==='/'?'active':'' %>">Home</a></li>
+      <li><a href="/courses">Courses</a></li>
+      <li><a href="/#departments">Departments</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <% if(session && session.role){ %>
+        <a href="/<%= session.role %>" class="nav-dash">
+          <%= session.role==='admin'?'⚙️ Admin Panel':session.role==='instructor'?'👨‍🏫 My Dashboard':'🎓 My Dashboard' %>
+        </a>
+        <a href="/auth/logout" class="nav-login">Sign out</a>
+      <% } else { %>
+        <a href="/auth/login?role=student" class="nav-login">Sign in</a>
+        <a href="/auth/register?role=student" class="nav-cta">Get Started →</a>
+      <% } %>
+      <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu" onclick="if(event.target===this)closeMobileMenu()">
+  <div class="mobile-menu-inner" style="position:relative;">
+    <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+    <a href="/" class="logo" style="margin-bottom:24px;">
+      <div class="logo-mark">TTI</div>
+      <div class="logo-text"><strong>Technical Training</strong><span>Institute</span></div>
+    </a>
+    <a href="/" class="mobile-link">🏠 Home</a>
+    <a href="/courses" class="mobile-link">📚 Courses</a>
+    <a href="/#departments" class="mobile-link">🏛️ Departments</a>
+    <a href="/#about" class="mobile-link">ℹ️ About</a>
+    <a href="/#contact" class="mobile-link">✉️ Contact</a>
+    <hr style="border:none;border-top:1.5px solid var(--line);margin:12px 0;">
+    <% if(session && session.role){ %>
+      <a href="/<%= session.role %>" class="mobile-link" style="color:var(--blue);">📊 Dashboard</a>
+      <a href="/auth/logout" class="mobile-link" style="color:var(--red);">🚪 Sign out</a>
+    <% } else { %>
+      <a href="/auth/login?role=student" class="mobile-link">🔑 Sign In</a>
+      <a href="/auth/register?role=student" class="mobile-link" style="color:var(--blue);font-weight:800;">🎓 Get Started</a>
+    <% } %>
+  </div>
+</div>
+<script>
+function openMobileMenu(){ document.getElementById('mobileMenu').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeMobileMenu(){ document.getElementById('mobileMenu').classList.remove('open'); document.body.style.overflow=''; }
+</script>

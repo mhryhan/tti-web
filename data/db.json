@@ -1,0 +1,269 @@
+{
+  "settings": {
+    "siteName": "Technical Training Institute",
+    "siteShortName": "TTI",
+    "tagline": "Empowering Bangladesh's youth with world-class technical education",
+    "established": "2009",
+    "phone": "+880 1711-000000",
+    "email": "info@tti.edu.bd",
+    "address": "House 42, Road 11, Dhanmondi, Dhaka-1209",
+    "officeHours": "Sat–Thu, 9:00 AM – 8:00 PM",
+    "facebookUrl": "#",
+    "linkedinUrl": "#",
+    "youtubeUrl": "#",
+    "heroHeadline": "Master Technical Skills & Build Your Digital Future",
+    "heroBadge": "Bangladesh's Leading Technical Institute",
+    "heroSubtext": "TTI offers industry-aligned technical training with expert mentors, hands-on labs, and job placement support.",
+    "heroStat1": "25K+ Graduates",
+    "heroStat2": "40+ Courses",
+    "heroStat3": "92% Job Rate",
+    "heroStat4": "15+ Years"
+  },
+  "admins": [
+    {
+      "id": "admin-1",
+      "username": "admin",
+      "email": "admin@tti.edu.bd",
+      "passwordHash": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+      "name": "System Admin",
+      "createdAt": "2024-01-01"
+    }
+  ],
+  "instructors": [
+    {
+      "id": "inst-1",
+      "name": "Dr. Kamal Hossain",
+      "email": "kamal@tti.edu.bd",
+      "passwordHash": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+      "bio": "10+ years in full-stack development. Former engineer at BJIT Group.",
+      "expertise": "Web Development, JavaScript, Node.js",
+      "avatar": "",
+      "phone": "+880 1811-000001",
+      "approved": true,
+      "courseIds": ["course-1", "course-2"],
+      "createdAt": "2024-01-15"
+    },
+    {
+      "id": "inst-2",
+      "name": "Engr. Rina Akter",
+      "email": "rina@tti.edu.bd",
+      "passwordHash": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+      "bio": "Cisco certified network engineer with 8 years experience.",
+      "expertise": "Networking, Cybersecurity, CCNA",
+      "avatar": "",
+      "phone": "+880 1811-000002",
+      "approved": true,
+      "courseIds": ["course-3"],
+      "createdAt": "2024-01-20"
+    }
+  ],
+  "students": [
+    {
+      "id": "stu-1",
+      "name": "Rafiul Islam",
+      "email": "rafiul@gmail.com",
+      "passwordHash": "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi",
+      "phone": "+880 1911-000001",
+      "avatar": "",
+      "approved": true,
+      "enrolledCourses": ["course-1"],
+      "createdAt": "2024-02-01"
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-1",
+      "title": "Full Stack Web Development (MERN)",
+      "slug": "mern-stack",
+      "department": "Web & Software",
+      "instructorId": "inst-1",
+      "icon": "🌐",
+      "thumbnail": "",
+      "price": "45000",
+      "duration": "6 Months",
+      "level": "Beginner to Advanced",
+      "description": "Master MongoDB, Express, React, and Node.js. Build production-grade full-stack applications with real-world projects.",
+      "whatYouLearn": ["HTML, CSS & JavaScript fundamentals", "React.js & state management", "Node.js & Express backend", "MongoDB database design", "REST APIs & authentication", "Deployment on cloud platforms"],
+      "published": true,
+      "featured": true,
+      "createdAt": "2024-01-15",
+      "lessons": [
+        {
+          "id": "lesson-1-1",
+          "title": "Introduction to Web Development",
+          "description": "Overview of the web, how browsers work, and the MERN stack.",
+          "videoUrl": "https://www.youtube.com/embed/ysEN5RaKOlA",
+          "duration": "45 min",
+          "order": 1,
+          "free": true
+        },
+        {
+          "id": "lesson-1-2",
+          "title": "HTML5 Fundamentals",
+          "description": "Semantic HTML, forms, accessibility basics.",
+          "videoUrl": "https://www.youtube.com/embed/salY_Sm6mv4",
+          "duration": "60 min",
+          "order": 2,
+          "free": true
+        },
+        {
+          "id": "lesson-1-3",
+          "title": "CSS3 & Flexbox",
+          "description": "Styling, layouts, responsive design, Flexbox and Grid.",
+          "videoUrl": "https://www.youtube.com/embed/1Rs2ND1ryYc",
+          "duration": "75 min",
+          "order": 3,
+          "free": false
+        },
+        {
+          "id": "lesson-1-4",
+          "title": "JavaScript ES6+",
+          "description": "Variables, functions, arrays, objects, promises, async/await.",
+          "videoUrl": "https://www.youtube.com/embed/W6NZfCO5SIk",
+          "duration": "90 min",
+          "order": 4,
+          "free": false
+        },
+        {
+          "id": "lesson-1-5",
+          "title": "React.js Basics",
+          "description": "Components, JSX, props, state, hooks.",
+          "videoUrl": "https://www.youtube.com/embed/Ke90Tje7VS0",
+          "duration": "80 min",
+          "order": 5,
+          "free": false
+        }
+      ]
+    },
+    {
+      "id": "course-2",
+      "title": "Python & Machine Learning",
+      "slug": "python-ml",
+      "department": "Data Science",
+      "instructorId": "inst-1",
+      "icon": "🐍",
+      "thumbnail": "",
+      "price": "40000",
+      "duration": "5 Months",
+      "level": "Intermediate",
+      "description": "From Python fundamentals to building ML models with scikit-learn and TensorFlow. Includes real datasets and projects.",
+      "whatYouLearn": ["Python programming basics", "Data manipulation with Pandas", "Data visualization with Matplotlib", "Machine learning algorithms", "scikit-learn & TensorFlow", "Model deployment"],
+      "published": true,
+      "featured": true,
+      "createdAt": "2024-01-18",
+      "lessons": [
+        {
+          "id": "lesson-2-1",
+          "title": "Python Basics",
+          "description": "Variables, data types, loops, functions.",
+          "videoUrl": "https://www.youtube.com/embed/_uQrJ0TkZlc",
+          "duration": "60 min",
+          "order": 1,
+          "free": true
+        },
+        {
+          "id": "lesson-2-2",
+          "title": "NumPy & Pandas",
+          "description": "Arrays, DataFrames, data cleaning and manipulation.",
+          "videoUrl": "https://www.youtube.com/embed/vmEHCJofslg",
+          "duration": "70 min",
+          "order": 2,
+          "free": false
+        }
+      ]
+    },
+    {
+      "id": "course-3",
+      "title": "Cisco CCNA & Network Security",
+      "slug": "ccna-networking",
+      "department": "Networking",
+      "instructorId": "inst-2",
+      "icon": "🔒",
+      "thumbnail": "",
+      "price": "35000",
+      "duration": "4 Months",
+      "level": "Beginner to Intermediate",
+      "description": "Prepare for the CCNA exam with real Cisco hardware. Cover routing, switching, VLANs, and network security fundamentals.",
+      "whatYouLearn": ["OSI & TCP/IP models", "IP addressing & subnetting", "Routing protocols (OSPF, EIGRP)", "Switching & VLANs", "Network security fundamentals", "Cisco IOS configuration"],
+      "published": true,
+      "featured": false,
+      "createdAt": "2024-01-22",
+      "lessons": [
+        {
+          "id": "lesson-3-1",
+          "title": "Networking Fundamentals",
+          "description": "How networks work, OSI model, protocols.",
+          "videoUrl": "https://www.youtube.com/embed/3QhU9jd03a0",
+          "duration": "55 min",
+          "order": 1,
+          "free": true
+        },
+        {
+          "id": "lesson-3-2",
+          "title": "IP Addressing & Subnetting",
+          "description": "IPv4, IPv6, CIDR notation, subnet masking.",
+          "videoUrl": "https://www.youtube.com/embed/ecCuyq-Wprc",
+          "duration": "65 min",
+          "order": 2,
+          "free": false
+        }
+      ]
+    }
+  ],
+  "onlineSessions": [
+    {
+      "id": "session-1",
+      "courseId": "course-1",
+      "instructorId": "inst-1",
+      "title": "Live Q&A – React Hooks Deep Dive",
+      "description": "We'll cover useEffect, useCallback, useMemo and build a live example together.",
+      "meetLink": "https://meet.google.com/abc-defg-hij",
+      "scheduledAt": "2025-04-10T14:00:00",
+      "duration": "90 min",
+      "status": "upcoming"
+    },
+    {
+      "id": "session-2",
+      "courseId": "course-3",
+      "instructorId": "inst-2",
+      "title": "Live Lab – OSPF Configuration",
+      "description": "Hands-on Cisco router configuration for OSPF routing protocol.",
+      "meetLink": "https://meet.google.com/xyz-uvwx-yz",
+      "scheduledAt": "2025-04-12T16:00:00",
+      "duration": "60 min",
+      "status": "upcoming"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "ann-1",
+      "courseId": "course-1",
+      "instructorId": "inst-1",
+      "title": "Assignment 1 Posted",
+      "body": "Please complete the HTML/CSS portfolio assignment by next Sunday. Upload your ZIP file in the student portal.",
+      "createdAt": "2024-03-01"
+    }
+  ],
+  "enrollmentRequests": [],
+  "contactSubmissions": [],
+  "departments": [
+    { "id": "dept-1", "icon": "💻", "name": "Web & Software Dev", "count": 3 },
+    { "id": "dept-2", "icon": "🌐", "name": "Networking & Cybersecurity", "count": 2 },
+    { "id": "dept-3", "icon": "🎨", "name": "Graphic & Multimedia", "count": 2 },
+    { "id": "dept-4", "icon": "📊", "name": "Data Science & AI", "count": 2 },
+    { "id": "dept-5", "icon": "📱", "name": "Mobile App Dev", "count": 1 },
+    { "id": "dept-6", "icon": "📈", "name": "Digital Marketing", "count": 2 },
+    { "id": "dept-7", "icon": "🎓", "name": "Diploma Programs", "count": 1 }
+  ],
+  "testimonials": [
+    { "id": "t1", "name": "Rafiul Islam", "role": "Full Stack Dev at DataSoft", "initial": "R", "color": "#1a56db", "stars": 5, "text": "TTI's MERN course changed my career. Got a job with 3x salary within 2 months of graduation." },
+    { "id": "t2", "name": "Nusrat Jahan", "role": "Network Engineer at Grameenphone", "initial": "N", "color": "#7c3aed", "stars": 5, "text": "Hands-on with real Cisco hardware. Passed CCNA first try and got hired before graduating." },
+    { "id": "t3", "name": "Tarek Hossain", "role": "Senior UI Designer at Shajgoj", "initial": "T", "color": "#059669", "stars": 5, "text": "The UI/UX program gave me a portfolio that got me interviews at 5 companies." }
+  ],
+  "counters": [
+    { "num": "25,000+", "label": "Trained Students" },
+    { "num": "150+", "label": "Expert Instructors" },
+    { "num": "500+", "label": "Hiring Partners" },
+    { "num": "15+", "label": "Years of Excellence" }
+  ]
+}

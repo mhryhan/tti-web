@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title><%= title %></title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-seal">TTI</div>
+      <div class="login-title">Welcome Back</div>
+      <div class="login-sub">Technical Training Institute LMS</div>
+    </div>
+    <div class="login-tabs">
+      <button class="login-tab <%= role==='student'?'active':'' %>" onclick="setRole('student',this)">🎓 Student</button>
+      <button class="login-tab <%= role==='instructor'?'active':'' %>" onclick="setRole('instructor',this)">👨‍🏫 Instructor</button>
+      <button class="login-tab <%= role==='admin'?'active':'' %>" onclick="setRole('admin',this)">⚙️ Admin</button>
+    </div>
+    <%if(error&&error.length){%><div class="flash flash-error"><%=error%></div><%}%>
+    <%if(success&&success.length){%><div class="flash flash-success"><%=success%></div><%}%>
+    <form method="POST" action="/auth/login">
+      <input type="hidden" name="role" id="roleInput" value="<%= role %>">
+      <div class="form-group">
+        <label id="emailLabel"><%= role==='admin'?'Username':'Email Address' %></label>
+        <input type="text" name="email" id="emailInput" placeholder="<%= role==='admin'?'Enter username':'Enter your email' %>" required autofocus>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="btn-submit">Login →</button>
+    </form>
+    <div class="auth-links" style="margin-top:16px;">
+      <% if(role==='student'){ %>Don't have an account? <a href="/auth/register?role=student">Register as Student</a>
+      <% } else if(role==='instructor'){ %>Want to teach? <a href="/auth/register?role=instructor">Apply as Instructor</a><% } %>
+      <br><a href="/" style="margin-top:8px;display:inline-block;">← Back to website</a>
+    </div>
+  </div>
+</div>
+<script>
+function setRole(r,btn){
+  document.getElementById('roleInput').value=r;
+  document.querySelectorAll('.login-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('emailLabel').textContent=r==='admin'?'Username':'Email Address';
+  document.getElementById('emailInput').placeholder=r==='admin'?'Enter username':'Enter your email';
+}
+</script>
+</body></html>

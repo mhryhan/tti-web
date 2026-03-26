@@ -1,0 +1,48 @@
+<%- include('../partials/admin-layout') %>
+
+<div class="portal-header"><h1>📋 Enrollment Requests</h1><p><%= enrollments.filter(e=>e.status==='pending').length %> pending · <%= enrollments.length %> total</p></div>
+
+<div style="display:flex;gap:8px;margin-bottom:20px;">
+  <button class="tab active" onclick="filterTable(this,'all')">All</button>
+  <button class="tab" onclick="filterTable(this,'pending')">⏳ Pending</button>
+  <button class="tab" onclick="filterTable(this,'approved')">✓ Approved</button>
+  <button class="tab" onclick="filterTable(this,'rejected')">✗ Rejected</button>
+</div>
+
+<div class="data-table-wrap">
+  <table class="data-table" id="enrollTable">
+    <thead><tr><th>Student</th><th>Course</th><th>Requested</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    <% enrollments.forEach(e=>{ %>
+    <tr data-status="<%= e.status %>">
+      <td><strong><%= e.student?.name||e.studentName %></strong><br><span style="font-size:12px;color:#64748b;"><%= e.student?.email||'' %></span></td>
+      <td><%= e.course?.icon||'📚' %> <%= e.course?.title||e.courseName %></td>
+      <td style="color:#64748b;"><%= e.createdAt %></td>
+      <td><span class="badge <%= e.status==='approved'?'badge-green':e.status==='rejected'?'badge-red':'badge-yellow' %>"><%= e.status %></span></td>
+      <td>
+        <% if(e.status==='pending'){ %>
+        <div style="display:flex;gap:6px;">
+          <form method="POST" action="/admin/enrollments/<%= e.id %>/approve"><button class="btn-sm success">✓ Approve</button></form>
+          <form method="POST" action="/admin/enrollments/<%= e.id %>/reject"><button class="btn-sm danger">✗ Reject</button></form>
+        </div>
+        <% } else { %>
+        <span style="font-size:12px;color:#64748b;">—</span>
+        <% } %>
+      </td>
+    </tr>
+    <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<script>
+function filterTable(btn,status){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#enrollTable tbody tr').forEach(r=>{
+    r.style.display=(status==='all'||r.dataset.status===status)?'':'none';
+  });
+}
+</script>
+
+<%- include('../partials/admin-end') %>

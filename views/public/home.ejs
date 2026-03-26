@@ -1,0 +1,321 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar', {settings}) %>
+<%- include('../partials/nav') %>
+
+<!-- ═══ HERO ═══════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-shapes"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <%= settings.heroBadge %>
+      </div>
+      <h1>
+        Master Skills.<br>
+        <em>Build</em> Your<br>
+        <span class="accent">Digital Future.</span>
+      </h1>
+      <p class="hero-sub"><%= settings.heroSubtext %></p>
+      <div class="hero-actions">
+        <a href="/courses" class="btn-hero-primary">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998a12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          Explore Courses
+        </a>
+        <a href="/auth/register?role=student" class="btn-hero-secondary">
+          Register Free
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avatars">
+          <div class="av av1">R</div><div class="av av2">N</div>
+          <div class="av av3">T</div><div class="av av4">A</div>
+        </div>
+        <div class="trust-text"><strong>25,000+</strong> graduates launched their careers with TTI</div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hero-main-card">
+          <div class="hcard-label">Enrolled Courses</div>
+          <div class="hcard-course-item">
+            <div class="hcard-course-icon hc1">🌐</div>
+            <div>
+              <div class="hcard-course-name">Full Stack Web Dev</div>
+              <div class="hcard-course-meta">Lesson 4 of 24 · In Progress</div>
+              <div class="hcard-progress"><div class="progress-bar"><div class="progress-fill" style="width:35%"></div></div></div>
+            </div>
+          </div>
+          <div class="hcard-course-item">
+            <div class="hcard-course-icon hc2">🔒</div>
+            <div>
+              <div class="hcard-course-name">CCNA & Networking</div>
+              <div class="hcard-course-meta">Lesson 1 of 18 · Just started</div>
+              <div class="hcard-progress"><div class="progress-bar"><div class="progress-fill" style="width:8%"></div></div></div>
+            </div>
+          </div>
+          <div class="hcard-course-item">
+            <div class="hcard-course-icon hc3">🐍</div>
+            <div>
+              <div class="hcard-course-name">Python & ML</div>
+              <div class="hcard-course-meta">Completed ✓</div>
+              <div class="hcard-progress"><div class="progress-bar"><div class="progress-fill" style="width:100%;background:linear-gradient(90deg,#059669,#0d9488)"></div></div></div>
+            </div>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:12px;color:rgba(255,255,255,.4);">Next live class in</div>
+            <div style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:#38bdf8;">2h 14m</div>
+          </div>
+        </div>
+
+        <div class="hero-float-1">
+          <div class="hf-label">Job Placement Rate</div>
+          <div class="hf-val">92%</div>
+          <div class="hf-sub">↑ Industry leading</div>
+        </div>
+        <div class="hero-float-2">
+          <div class="hf-label" style="color:rgba(255,255,255,.45);">Active Students</div>
+          <div class="hf-val2"><%= counters[0]?counters[0].num:'25K+' %></div>
+          <div class="hf-label2">enrolled right now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ══════════════════════════════════════════ -->
+<section class="section how-it-works">
+  <div class="section-inner">
+    <div class="section-header centered" style="margin-bottom:52px;">
+      <div class="section-eyebrow" style="color:rgba(255,255,255,.6);justify-content:center;">
+        <span style="width:18px;height:2px;background:rgba(255,255,255,.3);display:inline-block;border-radius:2px;"></span>
+        Simple Process
+      </div>
+      <h2 class="section-title" style="color:#fff;">Start learning in <em style="color:#38bdf8;">5 steps</em></h2>
+    </div>
+    <div class="steps-grid">
+      <% [
+        ['1','📝','Register','Create your free account in under a minute'],
+        ['2','🔍','Explore','Browse 40+ industry-aligned courses'],
+        ['3','💳','Enroll','Request access — approved within 24 hours'],
+        ['4','🎓','Learn','Watch videos & join live instructor sessions'],
+        ['5','💼','Get Hired','Career support & 500+ hiring partners']
+      ].forEach(([num,icon,title,desc])=>{ %>
+      <div class="step-item">
+        <div class="step-num step-num-<%= num %>"><span class="step-icon"><%= icon %></span></div>
+        <div class="step-title"><%= title %></div>
+        <div class="step-desc"><%= desc %></div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DEPARTMENTS ═══════════════════════════════════════════ -->
+<section class="section" id="departments">
+  <div class="section-inner">
+    <div class="section-header flex">
+      <div>
+        <div class="section-eyebrow">Departments</div>
+        <h2 class="section-title">Explore <em>Programs</em></h2>
+        <p class="section-sub">Specialized departments, each with a career-focused curriculum built for today's industry.</p>
+      </div>
+      <a href="/courses" class="btn-outline">All Courses →</a>
+    </div>
+    <div class="dept-grid">
+      <% departments.forEach(d=>{ %>
+      <a href="/courses" class="dept-card">
+        <div class="dept-icon-wrap"><%= d.icon %></div>
+        <div class="dept-name"><%= d.name %></div>
+        <div class="dept-count"><%= d.count %> courses</div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURED COURSES ══════════════════════════════════════ -->
+<section class="section courses-section" id="courses">
+  <div class="section-inner">
+    <div class="section-header flex">
+      <div>
+        <div class="section-eyebrow">Popular Courses</div>
+        <h2 class="section-title">Start Your <em>Journey</em></h2>
+      </div>
+      <a href="/courses" class="btn-outline">View All →</a>
+    </div>
+    <div class="courses-grid">
+      <% const grads=['g1','g2','g3','g4','g5','g6']; courses.forEach((c,i)=>{ %>
+      <a href="/courses/<%= c.slug %>" class="course-card">
+        <div class="course-thumb <%= grads[i%6] %>">
+          <span><%= c.icon %></span>
+          <span class="course-dept-badge"><%= c.department %></span>
+        </div>
+        <div class="course-body">
+          <div class="course-title"><%= c.title %></div>
+          <div class="course-meta">
+            <span class="cmeta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <%= c.duration %>
+            </span>
+            <span class="cmeta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <%= c.level %>
+            </span>
+            <span class="cmeta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              <%= c.lessons.length %> lessons
+            </span>
+          </div>
+          <p class="course-desc"><%= c.description.slice(0,85) %>...</p>
+          <div class="course-foot">
+            <div class="course-price">৳ <%= parseInt(c.price).toLocaleString() %><span> / course</span></div>
+            <span class="btn-enroll-sm">Enroll →</span>
+          </div>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COUNTERS ══════════════════════════════════════════════ -->
+<div class="counter-strip">
+  <div class="counter-grid">
+    <% counters.forEach(c=>{ %>
+    <div><div class="counter-num"><%= c.num %></div><div class="counter-label"><%= c.label %></div></div>
+    <% }) %>
+  </div>
+</div>
+
+<!-- ═══ WHY TTI ════════════════════════════════════════════════ -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="section-header centered">
+      <div class="section-eyebrow" style="justify-content:center;">Why Choose TTI</div>
+      <h2 class="section-title">Built for <em>Real-World</em> Success</h2>
+      <p class="section-sub">We go beyond theory — our graduates step into the workforce ready to contribute from day one.</p>
+    </div>
+    <div class="features-grid">
+      <% [
+        ['🏭','Industry-Led Curriculum','Courses co-designed with leading tech companies to match current job demands.'],
+        ['👨‍🏫','Expert Practitioners','Learn from professionals with 10+ years of hands-on industry experience.'],
+        ['🔬','Real Lab Sessions','Fully equipped labs with enterprise tools — Cisco hardware, cloud environments.'],
+        ['💼','Job Placement Support','Dedicated career team, mock interviews, CV reviews & 500+ partner referrals.'],
+        ['📜','ISO Certified','Government recognized and ISO 9001 certified — credentials accepted globally.'],
+        ['🕐','Flexible Schedule','Morning, evening, weekend, and online batches — study around your life.']
+      ].forEach(([icon,title,desc])=>{ %>
+      <div class="feature-card">
+        <div class="feature-icon-wrap"><%= icon %></div>
+        <div class="feature-title"><%= title %></div>
+        <div class="feature-desc"><%= desc %></div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ══════════════════════════════════════════ -->
+<section class="section testi-section">
+  <div class="section-inner">
+    <div class="section-header centered">
+      <div class="section-eyebrow" style="justify-content:center;">Success Stories</div>
+      <h2 class="section-title">Our Graduates <em>Speak</em></h2>
+    </div>
+    <div class="testi-grid">
+      <% testimonials.forEach(t=>{ %>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars"><%= '★'.repeat(t.stars||5) %></div>
+        <p class="testi-text"><%= t.text %></p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:<%= t.color||'#1a56db' %>"><%= t.initial %></div>
+          <div>
+            <div class="testi-name"><%= t.name %></div>
+            <div class="testi-role"><%= t.role %></div>
+          </div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══════════════════════════════════════════════════ -->
+<section class="section cta-section">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <div class="section-eyebrow" style="color:rgba(255,255,255,.5);justify-content:center;margin-bottom:20px;">
+        <span style="width:18px;height:2px;background:rgba(255,255,255,.3);display:inline-block;border-radius:2px;"></span>
+        Limited Seats Available
+      </div>
+      <h2>Ready to <em style="color:#38bdf8;font-style:italic;">Transform</em> Your Career?</h2>
+      <p>Join thousands of graduates who launched tech careers with TTI. Register free today — no upfront commitment.</p>
+      <div class="cta-btns">
+        <a href="/auth/register?role=student" class="btn-hero-primary">🎓 Register as Student</a>
+        <a href="/auth/register?role=instructor" class="btn-hero-secondary">👨‍🏫 Apply as Instructor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ════════════════════════════════════════════════ -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-title">Contact <em>Us</em></h2>
+    </div>
+    <%if(success&&success.length){%><div class="flash flash-success"><%=success%></div><%}%>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info-item">
+          <div class="ci-icon">📍</div>
+          <div><div class="ci-label">Address</div><div class="ci-val"><%= settings.address %></div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">📞</div>
+          <div><div class="ci-label">Phone</div><div class="ci-val"><%= settings.phone %></div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">✉️</div>
+          <div><div class="ci-label">Email</div><div class="ci-val"><%= settings.email %></div></div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">🕐</div>
+          <div><div class="ci-label">Office Hours</div><div class="ci-val"><%= settings.officeHours %></div></div>
+        </div>
+        <div class="seminar-box">
+          <div style="font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px;">📅 Free Career Seminar</div>
+          <p style="font-size:14px;color:var(--slate);line-height:1.65;"><%= settings.seminarDay||'Every Friday at 4PM' %> — Meet instructors, see student work, explore courses.</p>
+          <a href="#contact" class="btn-primary" style="margin-top:16px;font-size:13px;padding:10px 20px;">Reserve a Seat →</a>
+        </div>
+      </div>
+      <div class="contact-form-card">
+        <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;color:var(--ink);margin-bottom:22px;letter-spacing:-.02em;">Send a Message</h3>
+        <form method="POST" action="/contact">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name</label><input type="text" name="name" required placeholder="Your full name"></div>
+            <div class="form-group"><label>Phone</label><input type="tel" name="phone" placeholder="+880..."></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="you@email.com"></div>
+          <div class="form-group">
+            <label>Interested Course</label>
+            <select name="course">
+              <option value="">Select a course (optional)...</option>
+              <% courses.forEach(c=>{ %><option value="<%= c.title %>"><%= c.title %></option><% }) %>
+              <option value="other">Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea name="message" placeholder="How can we help you?"></textarea></div>
+          <button type="submit" class="btn-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer', {settings}) %>

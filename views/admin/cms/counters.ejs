@@ -1,0 +1,18 @@
+<%- include('../../partials/admin-layout') %>
+
+<div class="portal-header"><h1>📊 Counter Stats</h1><p>Edit the stats strip on the homepage</p></div>
+
+<form method="POST" action="/admin/cms/counters" class="cms-form">
+  <div class="form-section">
+    <h3>📊 Homepage Counter Numbers</h3>
+    <% counters.forEach((c,i)=>{ %>
+    <div class="form-row-2" style="margin-bottom:8px;">
+      <div class="form-group" style="margin:0;"><label>Counter <%= i+1 %> Number</label><input type="text" name="counter_num" value="<%= c.num %>" required placeholder="25,000+"></div>
+      <div class="form-group" style="margin:0;"><label>Counter <%= i+1 %> Label</label><input type="text" name="counter_label" value="<%= c.label %>" required placeholder="Trained Students"></div>
+    </div>
+    <% }) %>
+  </div>
+  <div class="form-actions"><button type="submit" class="btn-save">💾 Save Counters</button></div>
+</form>
+
+<%- include('../../partials/admin-end') %>

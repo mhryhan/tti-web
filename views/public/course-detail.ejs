@@ -1,0 +1,97 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar', {settings}) %>
+<%- include('../partials/nav') %>
+
+<div class="course-detail-hero">
+  <div class="course-detail-inner">
+    <div>
+      <div class="breadcrumb"><a href="/">Home</a><span>›</span><a href="/courses">Courses</a><span>›</span><%= course.title %></div>
+      <div class="cd-icon"><%= course.icon %></div>
+      <h1 class="cd-title"><%= course.title %></h1>
+      <p class="cd-sub"><%= course.description %></p>
+      <div class="cd-tags">
+        <span class="cd-tag">📶 <%= course.level %></span>
+        <span class="cd-tag">⏱ <%= course.duration %></span>
+        <span class="cd-tag">🎬 <%= course.lessons.length %> Lessons</span>
+        <span class="cd-tag">🏛️ <%= course.department %></span>
+      </div>
+      <% if(instructor){ %>
+      <div class="instructor-chip">
+        <div class="inst-av"><%= instructor.name.charAt(0) %></div>
+        <div><div class="inst-name"><%= instructor.name %></div><div class="inst-exp"><%= instructor.expertise||'TTI Instructor' %></div></div>
+      </div>
+      <% } %>
+    </div>
+    <div class="enroll-card">
+      <div class="enroll-price">৳ <%= parseInt(course.price).toLocaleString() %><small> / full course</small></div>
+      <div class="enroll-details">
+        <div class="ed-row"><span class="ed-key">Duration</span><span class="ed-val"><%= course.duration %></span></div>
+        <div class="ed-row"><span class="ed-key">Level</span><span class="ed-val"><%= course.level %></span></div>
+        <div class="ed-row"><span class="ed-key">Lessons</span><span class="ed-val"><%= course.lessons.length %></span></div>
+        <div class="ed-row"><span class="ed-key">Certificate</span><span class="ed-val" style="color:var(--green);">✓ Included</span></div>
+        <div class="ed-row"><span class="ed-key">Live Classes</span><span class="ed-val" style="color:var(--green);">✓ Included</span></div>
+      </div>
+      <% if(enrolled){ %>
+        <a href="/student/courses" class="btn-access">▶ Go to My Courses</a>
+      <% } else if(session&&session.role==='student'){ %>
+        <form method="POST" action="/student/enroll/<%= course.id %>">
+          <button type="submit" class="btn-enroll">🎓 Request Enrollment</button>
+        </form>
+        <p style="font-size:12.5px;color:var(--slate);text-align:center;margin-top:10px;">Approved within 24 hours by admin</p>
+      <% } else { %>
+        <a href="/auth/register?role=student" class="btn-enroll">Register to Enroll</a>
+        <p style="font-size:12.5px;color:var(--slate);text-align:center;margin-top:10px;">Already registered? <a href="/auth/login?role=student" style="color:var(--blue);font-weight:700;">Sign in</a></p>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<% if(course.whatYouLearn&&course.whatYouLearn.length){ %>
+<div class="cd-section alt">
+  <div class="cd-section-inner">
+    <h2 style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:4px;letter-spacing:-.02em;">What You'll Learn</h2>
+    <div class="learn-grid">
+      <% course.whatYouLearn.forEach(item=>{ %>
+      <div class="learn-item"><span class="learn-check">✓</span><span><%= item %></span></div>
+      <% }) %>
+    </div>
+  </div>
+</div>
+<% } %>
+
+<div class="cd-section">
+  <div class="cd-section-inner">
+    <h2 style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:20px;letter-spacing:-.02em;">Course Curriculum · <%= course.lessons.length %> Lessons</h2>
+    <div class="lesson-list">
+      <% course.lessons.sort((a,b)=>a.order-b.order).forEach(l=>{ %>
+      <div class="lesson-row">
+        <div class="lesson-num"><%= l.order %></div>
+        <div class="lesson-info">
+          <div class="lesson-title"><%= l.title %></div>
+          <div class="lesson-dur"><%= l.description.slice(0,65) %>...</div>
+        </div>
+        <span style="font-size:12.5px;color:var(--slate)"><%= l.duration %></span>
+        <% if(l.free){ %>
+          <span class="free-badge">Free Preview</span>
+        <% } else if(enrolled){ %>
+          <a href="/student/courses/<%= course.id %>/lesson/<%= l.id %>" style="font-size:13px;color:var(--blue);font-weight:700;">▶ Watch</a>
+        <% } else { %>
+          <span class="lock-icon">🔒</span>
+        <% } %>
+      </div>
+      <% }) %>
+    </div>
+    <% if(!enrolled){ %>
+    <div style="text-align:center;margin-top:24px;padding:22px;background:linear-gradient(135deg,rgba(37,99,235,.06),rgba(8,145,178,.06));border:1.5px solid rgba(37,99,235,.15);border-radius:14px;">
+      <p style="color:var(--slate);font-size:14.5px;margin-bottom:16px;">🔒 Enroll to unlock all <%= course.lessons.filter(l=>!l.free).length %> remaining lessons + live sessions</p>
+      <% if(session&&session.role==='student'){ %>
+        <form method="POST" action="/student/enroll/<%= course.id %>"><button type="submit" class="btn-primary">Request Enrollment</button></form>
+      <% } else { %>
+        <a href="/auth/register?role=student" class="btn-primary">Register & Enroll Free</a>
+      <% } %>
+    </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/footer', {settings}) %>

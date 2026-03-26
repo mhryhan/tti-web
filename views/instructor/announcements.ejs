@@ -1,0 +1,51 @@
+<%- include('../partials/instructor-layout') %>
+
+<div class="portal-header"><h1>📢 Announcements</h1><p>Post updates to your students</p></div>
+
+<div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;">
+  <div>
+    <% if(!announcements.length){ %>
+    <div style="text-align:center;padding:48px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:14px;">
+      <div style="font-size:44px;margin-bottom:12px;">📭</div>
+      <p style="color:#64748b;">No announcements yet. Post your first update!</p>
+    </div>
+    <% } %>
+    <% announcements.forEach(a=>{ %>
+    <div style="background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.18);border-radius:12px;padding:18px;margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;"><%= a.title %></span>
+            <% if(a.course){ %><span class="badge badge-blue" style="font-size:10px;"><%= a.course.title %></span><% } %>
+          </div>
+          <p style="font-size:14px;color:#94a3b8;line-height:1.6;margin-bottom:8px;"><%= a.body %></p>
+          <span style="font-size:11px;color:#64748b;">📅 <%= a.createdAt %></span>
+        </div>
+        <form method="POST" action="/instructor/announcements/<%= a.id %>/delete" data-confirm="Delete this announcement?">
+          <button type="submit" class="btn-sm danger">🗑</button>
+        </form>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+
+  <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px;position:sticky;top:80px;">
+    <h3 style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:18px;">📢 New Announcement</h3>
+    <form method="POST" action="/instructor/announcements/create">
+      <div class="form-group">
+        <label>Course *</label>
+        <select name="courseId" required>
+          <option value="">Select course...</option>
+          <% myCourses.forEach(c=>{ %>
+          <option value="<%= c.id %>"><%= c.icon %> <%= c.title %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group"><label>Title *</label><input type="text" name="title" required placeholder="e.g. Assignment 2 Posted"></div>
+      <div class="form-group"><label>Message *</label><textarea name="body" rows="5" required placeholder="Write your announcement..."></textarea></div>
+      <button type="submit" class="btn-save" style="width:100%;">📢 Post Announcement</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/portal-end') %>

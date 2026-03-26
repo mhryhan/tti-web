@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title><%= title %></title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="portal-layout">
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="s-mark">TTI</div>
+    <div><div class="s-title">Student Portal</div><div class="s-sub"><%= locals.user?locals.user.name.split(' ')[0]:'' %></div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Learning</div>
+    <a href="/student" class="nav-item <%=locals.activePage==='dashboard'?'active':''%>"><span class="nav-icon">⚡</span>Dashboard</a>
+    <a href="/student/courses" class="nav-item <%=locals.activePage==='courses'?'active':''%>"><span class="nav-icon">📚</span>My Courses</a>
+    <a href="/student/sessions" class="nav-item <%=locals.activePage==='sessions'?'active':''%>"><span class="nav-icon">🎥</span>Live Sessions</a>
+    <div class="nav-section-label">Account</div>
+    <a href="/student/profile" class="nav-item <%=locals.activePage==='profile'?'active':''%>"><span class="nav-icon">👤</span>My Profile</a>
+    <a href="/courses" class="nav-item"><span class="nav-icon">🔍</span>Browse Courses</a>
+    <a href="/auth/logout" class="nav-item nav-logout"><span class="nav-icon">🚪</span>Logout</a>
+  </nav>
+</aside>
+<main class="portal-main">
+  <div class="portal-topbar">
+    <div class="portal-topbar-title"><%= title %></div>
+    <div class="topbar-right-area">
+      <span class="online-dot"></span>
+      <div class="user-chip">
+        <div class="user-avatar"><%= locals.user?(locals.user.name||'S').charAt(0).toUpperCase():'S' %></div>
+        <%= locals.user?locals.user.name:'' %>
+      </div>
+    </div>
+  </div>
+  <div class="portal-content">
+    <%if(success&&success.length){%><div class="flash flash-success">✓ <%=success%></div><%}%>
+    <%if(error&&error.length){%><div class="flash flash-error">⚠ <%=error%></div><%}%>

@@ -1,0 +1,62 @@
+<%- include('../partials/student-layout') %>
+
+<div style="margin-bottom:16px;">
+  <a href="/student/courses" style="font-size:13px;color:var(--blue);font-weight:700;">← Back to My Courses</a>
+</div>
+
+<div class="lesson-layout">
+  <!-- Lesson sidebar -->
+  <div class="course-sidebar">
+    <div class="cs-header">
+      <div class="cs-course-title"><%= course.icon %> <%= course.title %></div>
+      <div class="cs-count"><%= course.lessons.length %> lessons</div>
+    </div>
+    <% course.lessons.sort((a,b)=>a.order-b.order).forEach(l=>{ %>
+    <a href="/student/courses/<%= course.id %>/lesson/<%= l.id %>" class="cs-lesson <%=l.id===lesson.id?'active':''%>">
+      <div class="cs-num"><%= l.order %></div>
+      <div class="cs-lesson-title"><%= l.title %></div>
+      <div class="cs-dur"><%= l.duration %></div>
+    </a>
+    <% }) %>
+  </div>
+
+  <!-- Main content -->
+  <div>
+    <div class="lesson-player">
+      <% if(lesson.videoUrl){ %>
+      <div class="video-wrapper">
+        <iframe src="<%= lesson.videoUrl %>?rel=0&modestbranding=1" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      </div>
+      <% } else { %>
+      <div style="height:380px;display:flex;align-items:center;justify-content:center;background:#0f1117;flex-direction:column;gap:12px;">
+        <div style="font-size:48px;">🎬</div>
+        <p style="color:#64748b;">Video coming soon — check back later.</p>
+      </div>
+      <% } %>
+      <div class="lesson-info-panel">
+        <div class="lesson-big-title"><%= lesson.title %></div>
+        <div class="lesson-meta-row">
+          <span>⏱ <%= lesson.duration %></span>
+          <span>📚 Lesson <%= lesson.order %> of <%= course.lessons.length %></span>
+          <% if(instructor){ %><span>👨‍🏫 <%= instructor.name %></span><% } %>
+        </div>
+        <p class="lesson-desc-text"><%= lesson.description %></p>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <% const sorted=course.lessons.sort((a,b)=>a.order-b.order); const ci=sorted.findIndex(l=>l.id===lesson.id); %>
+    <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:24px;">
+      <% if(ci>0){ %><a href="/student/courses/<%= course.id %>/lesson/<%= sorted[ci-1].id %>" class="btn-outline" style="font-size:13.5px;padding:10px 20px;">← Previous Lesson</a><% } else { %><div></div><% } %>
+      <% if(ci<sorted.length-1){ %><a href="/student/courses/<%= course.id %>/lesson/<%= sorted[ci+1].id %>" class="btn-primary" style="font-size:13.5px;padding:10px 20px;">Next Lesson →</a><% } %>
+    </div>
+
+    <!-- Announcements -->
+    <% if(announcements.length){ %>
+    <h3 style="font-family:'Fraunces',serif;font-size:16px;font-weight:700;color:var(--ink);margin-bottom:14px;">📢 Course Announcements</h3>
+    <% announcements.forEach(a=>{ %><div class="ann-card"><div class="ann-title"><%= a.title %></div><div class="ann-body"><%= a.body %></div><div class="ann-date"><%= a.createdAt %></div></div><% }) %>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/portal-end') %>

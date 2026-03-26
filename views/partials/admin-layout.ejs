@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title><%= title %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="portal-layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="s-mark">TTI</div>
+    <div><div class="s-title">Admin CMS</div><div class="s-sub">Content Manager</div></div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overview</div>
+    <a href="/admin" class="nav-item <%=locals.activePage==='dashboard'?'active':''%>"><span class="nav-icon">⚡</span>Dashboard</a>
+
+    <div class="nav-section-label">Users</div>
+    <a href="/admin/students" class="nav-item <%=locals.activePage==='students'?'active':''%>"><span class="nav-icon">🎓</span>Students</a>
+    <a href="/admin/instructors" class="nav-item <%=locals.activePage==='instructors'?'active':''%>"><span class="nav-icon">👨‍🏫</span>Instructors</a>
+    <a href="/admin/enrollments" class="nav-item <%=locals.activePage==='enrollments'?'active':''%>">
+      <span class="nav-icon">📋</span>Enrollments
+    </a>
+
+    <div class="nav-section-label">Academics</div>
+    <a href="/admin/courses" class="nav-item <%=locals.activePage==='courses'?'active':''%>"><span class="nav-icon">📚</span>Courses</a>
+    <a href="/admin/messages" class="nav-item <%=locals.activePage==='messages'?'active':''%>"><span class="nav-icon">✉️</span>Messages</a>
+
+    <div class="nav-section-label">CMS</div>
+    <a href="/admin/settings" class="nav-item <%=locals.activePage==='settings'?'active':''%>"><span class="nav-icon">⚙️</span>Site Settings</a>
+    <a href="/admin/cms/departments" class="nav-item <%=locals.activePage==='departments'?'active':''%>"><span class="nav-icon">🏛️</span>Departments</a>
+    <a href="/admin/cms/testimonials" class="nav-item <%=locals.activePage==='testimonials'?'active':''%>"><span class="nav-icon">💬</span>Testimonials</a>
+    <a href="/admin/cms/counters" class="nav-item <%=locals.activePage==='counters'?'active':''%>"><span class="nav-icon">📊</span>Counters</a>
+
+    <div class="nav-section-label">Account</div>
+    <a href="/admin/password" class="nav-item <%=locals.activePage==='password'?'active':''%>"><span class="nav-icon">🔑</span>Change Password</a>
+    <a href="/" target="_blank" class="nav-item"><span class="nav-icon">🌐</span>View Website</a>
+    <a href="/auth/logout" class="nav-item nav-logout"><span class="nav-icon">🚪</span>Logout</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="portal-main">
+  <div class="portal-topbar">
+    <div class="portal-topbar-title"><%= title %></div>
+    <div class="topbar-right-area">
+      <span class="online-dot"></span>
+      <div class="user-chip">
+        <div class="user-avatar"><%= (session.userName||'A').charAt(0).toUpperCase() %></div>
+        <%= session.userName||'Admin' %>
+      </div>
+    </div>
+  </div>
+  <div class="portal-content">
+    <%if(success&&success.length){%><div class="flash flash-success">✓ <%=success%></div><%}%>
+    <%if(error&&error.length){%><div class="flash flash-error">⚠ <%=error%></div><%}%>

@@ -1,0 +1,27 @@
+<%- include('../partials/admin-layout') %>
+
+<div class="portal-header"><h1>✉️ Contact Messages</h1><p><%= messages.length %> messages received</p></div>
+
+<% if(!messages.length){ %>
+<div style="text-align:center;padding:60px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:16px;">
+  <div style="font-size:48px;margin-bottom:12px;">📭</div>
+  <p style="color:#64748b;">No messages yet.</p>
+</div>
+<% } else { %>
+<div style="display:flex;flex-direction:column;gap:12px;">
+<% messages.forEach(m=>{ %>
+<div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:20px;">
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+    <div>
+      <strong style="font-size:15px;"><%= m.name||'Anonymous' %></strong>
+      <span style="font-size:12px;color:#64748b;margin-left:12px;"><%= m.email||'' %> <%= m.phone?'· '+m.phone:'' %></span>
+    </div>
+    <span style="font-size:12px;color:#64748b;">📅 <%= m.createdAt %></span>
+  </div>
+  <p style="font-size:14px;color:#94a3b8;line-height:1.6;"><%= m.message||'(no message)' %></p>
+</div>
+<% }) %>
+</div>
+<% } %>
+
+<%- include('../partials/admin-end') %>

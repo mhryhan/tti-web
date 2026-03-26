@@ -1,0 +1,53 @@
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="logo">
+        <div class="logo-seal">TTI</div>
+        <div class="logo-text">
+          <strong><%= settings.siteName %></strong>
+          <span>Est. <%= settings.established %></span>
+        </div>
+      </a>
+      <p><%= settings.tagline %>.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="<%= settings.facebookUrl %>">f</a>
+        <a class="social-btn" href="<%= settings.linkedinUrl %>">in</a>
+        <a class="social-btn" href="<%= settings.youtubeUrl %>">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="/courses">All Courses</a></li>
+        <li><a href="/courses">Web Development</a></li>
+        <li><a href="/courses">Networking</a></li>
+        <li><a href="/courses">Data Science</a></li>
+        <li><a href="/courses">Mobile Dev</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Portal</h4>
+      <ul>
+        <li><a href="/auth/login?role=student">Student Login</a></li>
+        <li><a href="/auth/register?role=student">Student Register</a></li>
+        <li><a href="/auth/login?role=instructor">Instructor Login</a></li>
+        <li><a href="/auth/register?role=instructor">Instructor Apply</a></li>
+        <li><a href="/auth/login?role=admin">Admin Panel</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:<%= settings.phone %>"><%= settings.phone %></a></li>
+        <li><a href="mailto:<%= settings.email %>"><%= settings.email %></a></li>
+        <li><a href="/#contact">Send Message</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <%= new Date().getFullYear() %> <%= settings.siteName %>. All rights reserved.</span>
+    <span>Powered by TTI LMS</span>
+  </div>
+</footer>
+<script src="/js/main.js"></script>
+</body></html>

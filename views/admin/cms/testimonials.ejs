@@ -1,0 +1,39 @@
+<%- include('../../partials/admin-layout') %>
+
+<div class="portal-header"><h1>💬 Testimonials</h1><p>Manage student success stories on homepage</p></div>
+
+<div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;">
+  <div>
+  <% testimonials.forEach(t=>{ %>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px;margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+      <div style="display:flex;gap:12px;align-items:center;flex:1;">
+        <div style="width:40px;height:40px;border-radius:50%;background:<%= t.color||'#1a56db' %>;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex-shrink:0;"><%= t.initial %></div>
+        <div><div style="font-weight:700;font-size:14px;"><%= t.name %></div><div style="font-size:12px;color:#64748b;"><%= t.role %></div><div style="color:#f59e0b;font-size:12px;"><%= '★'.repeat(t.stars||5) %></div></div>
+      </div>
+      <form method="POST" action="/admin/cms/testimonials/<%= t.id %>/delete" data-confirm="Delete this testimonial?">
+        <button class="btn-sm danger">🗑</button>
+      </form>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-top:12px;font-style:italic;">"<%= t.text %>"</p>
+  </div>
+  <% }) %>
+  </div>
+
+  <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px;position:sticky;top:80px;">
+    <h3 style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:18px;">➕ Add Testimonial</h3>
+    <form method="POST" action="/admin/cms/testimonials/add">
+      <div class="form-group"><label>Full Name</label><input type="text" name="name" required></div>
+      <div class="form-group"><label>Role / Company</label><input type="text" name="role" required placeholder="Developer at XYZ Co."></div>
+      <div class="form-group"><label>Avatar Color</label><input type="color" name="color" value="#1a56db"></div>
+      <div class="form-group">
+        <label>Rating</label>
+        <select name="stars"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option></select>
+      </div>
+      <div class="form-group"><label>Testimonial Text</label><textarea name="text" rows="4" required placeholder="Their success story..."></textarea></div>
+      <button type="submit" class="btn-save" style="width:100%;">Add Testimonial</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../../partials/admin-end') %>

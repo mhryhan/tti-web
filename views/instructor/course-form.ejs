@@ -1,0 +1,75 @@
+<%- include('../partials/instructor-layout') %>
+
+<div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+  <a href="/instructor/courses" style="color:#64748b;font-size:13px;">← Back to Courses</a>
+</div>
+<div class="portal-header"><h1><%= course?'✏️ Edit Course':'➕ New Course' %></h1></div>
+
+<form method="POST" action="<%= course?'/instructor/courses/'+course.id+'/edit':'/instructor/courses/new' %>" style="max-width:700px;">
+  <div class="form-section">
+    <h3>📚 Course Details</h3>
+    <div class="form-group"><label>Course Title *</label><input type="text" name="title" value="<%= course?.title||'' %>" required placeholder="e.g. Full Stack Web Development"></div>
+    <div class="form-row-2">
+      <div class="form-group">
+        <label>Department *</label>
+        <select name="department" required>
+          <option value="">Select...</option>
+          <% ['Web & Software','Networking','Data Science','Graphic & Multimedia','Mobile App Dev','Digital Marketing','Diploma Programs'].forEach(d=>{ %>
+          <option value="<%= d %>" <%=course?.department===d?'selected':''%>><%= d %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group"><label>Icon (emoji)</label><input type="text" name="icon" value="<%= course?.icon||'📚' %>" placeholder="📚"></div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group"><label>Duration</label><input type="text" name="duration" value="<%= course?.duration||'' %>" placeholder="e.g. 4 Months"></div>
+      <div class="form-group"><label>Price (৳)</label><input type="number" name="price" value="<%= course?.price||'' %>" placeholder="30000"></div>
+    </div>
+    <div class="form-group">
+      <label>Level</label>
+      <select name="level">
+        <% ['Beginner','Intermediate','Advanced','Beginner to Advanced','Beginner to Intermediate'].forEach(l=>{ %>
+        <option value="<%= l %>" <%=course?.level===l?'selected':''%>><%= l %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-group"><label>Description *</label><textarea name="description" rows="4" required placeholder="Describe what students will learn..."><%= course?.description||'' %></textarea></div>
+  </div>
+
+  <div class="form-section">
+    <h3>✅ What Students Will Learn (one per line)</h3>
+    <div class="form-group">
+      <textarea name="whatYouLearn" rows="6" placeholder="HTML, CSS & JavaScript fundamentals&#10;React.js & state management&#10;Node.js & Express backend"><%= course?.whatYouLearn?.join('\n')||'' %></textarea>
+      <div style="font-size:12px;color:#64748b;margin-top:6px;">Enter each learning point on a separate line</div>
+    </div>
+  </div>
+
+  <% if(course){ %>
+  <div class="form-section">
+    <h3>⚙️ Settings</h3>
+    <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;color:#94a3b8;">
+      <input type="checkbox" name="published" <%=course?.published?'checked':''%> style="width:16px;height:16px;">
+      Publish this course (make visible to students)
+    </label>
+  </div>
+  <% } %>
+
+  <div style="display:flex;gap:12px;">
+    <button type="submit" class="btn-save">💾 <%= course?'Save Changes':'Create Course' %></button>
+    <a href="/instructor/courses" class="btn-outline" style="padding:12px 20px;font-size:14px;">Cancel</a>
+  </div>
+</form>
+
+<script>
+// Split textarea lines into array on submit
+document.querySelector('form').addEventListener('submit',function(){
+  const ta=this.querySelector('textarea[name="whatYouLearn"]');
+  if(ta){
+    const lines=ta.value.split('\n').map(l=>l.trim()).filter(Boolean);
+    ta.name='';
+    lines.forEach(l=>{const i=document.createElement('input');i.type='hidden';i.name='whatYouLearn';i.value=l;this.appendChild(i);});
+  }
+});
+</script>
+
+<%- include('../partials/portal-end') %>

@@ -1,0 +1,59 @@
+<%- include('../partials/instructor-layout') %>
+
+<div class="page-header">
+  <h1>Welcome, <%= instructor.name.split(' ')[0] %> 👋</h1>
+  <p>Manage your courses, students, and sessions.</p>
+</div>
+
+<div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
+  <div class="stat-card"><div class="stat-icon">📚</div><div class="stat-num"><%= myCourses.length %></div><div class="stat-label">My Courses</div></div>
+  <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-num"><%= myStudents.length %></div><div class="stat-label">My Students</div></div>
+  <div class="stat-card"><div class="stat-icon">🎥</div><div class="stat-num"><%= sessions.length %></div><div class="stat-label">Sessions</div></div>
+  <div class="stat-card"><div class="stat-icon">🎬</div><div class="stat-num"><%= myCourses.reduce((a,c)=>a+c.lessons.length,0) %></div><div class="stat-label">Total Lessons</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;">
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--ink);">📚 My Courses</h2>
+      <a href="/instructor/courses/new" class="btn-sm primary">+ New Course</a>
+    </div>
+    <% if(!myCourses.length){ %>
+    <div class="empty-state" style="padding:36px;"><div class="empty-icon">📝</div><div class="empty-title">No courses yet</div><div class="empty-desc">Create your first course to start teaching.</div><a href="/instructor/courses/new" class="btn-primary" style="font-size:13px;">+ Create Course</a></div>
+    <% } %>
+    <% myCourses.slice(0,5).forEach(c=>{ %>
+    <div style="background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow-sm);">
+      <div style="font-size:32px;flex-shrink:0;"><%= c.icon %></div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:800;font-size:14px;color:var(--ink);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><%= c.title %></div>
+        <div style="display:flex;gap:8px;align-items:center;"><span style="font-size:12px;color:var(--slate);"><%= c.lessons.length %> lessons</span><span class="badge <%= c.published?'badge-green':'badge-amber' %>" style="font-size:10px;"><%= c.published?'Published':'Draft' %></span></div>
+      </div>
+      <a href="/instructor/courses/<%= c.id %>/lessons" class="btn-sm" style="flex-shrink:0;">Manage</a>
+    </div>
+    <% }) %>
+  </div>
+
+  <div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="font-family:'Fraunces',serif;font-size:18px;font-weight:700;color:var(--ink);">🎥 Upcoming Sessions</h2>
+      <a href="/instructor/sessions" class="btn-sm primary">+ Schedule</a>
+    </div>
+    <% if(!sessions.length){ %>
+    <div style="padding:24px;text-align:center;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;">
+      <p style="color:var(--slate);font-size:13.5px;">No sessions scheduled yet.</p>
+    </div>
+    <% } %>
+    <% sessions.slice(0,4).forEach(s=>{ %>
+    <div class="session-card" style="flex-direction:column;align-items:flex-start;margin-bottom:10px;">
+      <div class="session-date">📅 <%= new Date(s.scheduledAt).toLocaleString('en-BD',{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) %></div>
+      <div class="session-title" style="font-size:14.5px;"><%= s.title %></div>
+      <div style="margin-top:8px;display:flex;gap:8px;">
+        <a href="<%= s.meetLink %>" target="_blank" class="btn-join" style="font-size:12px;padding:7px 16px;">🔗 Open Link</a>
+        <form method="POST" action="/instructor/sessions/<%= s.id %>/delete" data-confirm="Delete this session?"><button class="btn-sm danger" type="submit">Delete</button></form>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</div>
+
+<%- include('../partials/portal-end') %>

@@ -1,0 +1,57 @@
+<%- include('../partials/instructor-layout') %>
+
+<div class="portal-header"><h1>🎥 Live Sessions</h1><p>Schedule and manage your online classes</p></div>
+
+<div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;">
+  <div>
+    <% if(!sessions.length){ %>
+    <div style="text-align:center;padding:48px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:16px;">
+      <div style="font-size:48px;margin-bottom:12px;">📅</div>
+      <p style="color:#64748b;">No sessions yet. Schedule your first live class!</p>
+    </div>
+    <% } %>
+    <% sessions.forEach(s=>{ const isPast=new Date(s.scheduledAt)<new Date(); %>
+    <div class="session-card" style="<%= isPast?'opacity:.65':'' %>">
+      <div style="flex:1;">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+          <span class="session-date" style="margin:0;">📅 <%= new Date(s.scheduledAt).toLocaleString('en-BD',{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}) %></span>
+          <span class="badge <%= isPast?'badge-gray':'badge-green' %>"><%= isPast?'Past':'Upcoming' %></span>
+        </div>
+        <div class="session-title"><%= s.title %></div>
+        <div class="session-desc"><%= s.description %></div>
+        <div style="font-size:12px;color:#64748b;margin-top:6px;">
+          📚 <%= s.course?.title||'—' %> &nbsp;·&nbsp; ⏱ <%= s.duration %>
+        </div>
+        <div style="margin-top:10px;font-size:12px;color:#06b6d4;word-break:break-all;">🔗 <%= s.meetLink %></div>
+      </div>
+      <form method="POST" action="/instructor/sessions/<%= s.id %>/delete" data-confirm="Delete this session?">
+        <button type="submit" class="btn-sm danger">🗑 Delete</button>
+      </form>
+    </div>
+    <% }) %>
+  </div>
+
+  <!-- Schedule form -->
+  <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:22px;position:sticky;top:80px;">
+    <h3 style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:18px;">📅 Schedule New Session</h3>
+    <form method="POST" action="/instructor/sessions/create">
+      <div class="form-group">
+        <label>Course *</label>
+        <select name="courseId" required>
+          <option value="">Select course...</option>
+          <% myCourses.forEach(c=>{ %>
+          <option value="<%= c.id %>"><%= c.icon %> <%= c.title %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group"><label>Session Title *</label><input type="text" name="title" required placeholder="e.g. Live Q&A – React Hooks"></div>
+      <div class="form-group"><label>Description</label><textarea name="description" rows="3" placeholder="What will you cover?"></textarea></div>
+      <div class="form-group"><label>Date & Time *</label><input type="datetime-local" name="scheduledAt" required></div>
+      <div class="form-group"><label>Duration</label><input type="text" name="duration" placeholder="e.g. 60 min"></div>
+      <div class="form-group"><label>Google Meet / Zoom Link *</label><input type="url" name="meetLink" required placeholder="https://meet.google.com/..."></div>
+      <button type="submit" class="btn-save" style="width:100%;">📅 Schedule Session</button>
+    </form>
+  </div>
+</div>
+
+<%- include('../partials/portal-end') %>

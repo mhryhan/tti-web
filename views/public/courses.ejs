@@ -1,0 +1,49 @@
+<%- include('../partials/head') %>
+<%- include('../partials/topbar', {settings}) %>
+<%- include('../partials/nav') %>
+
+<section style="padding:60px 28px 0;background:var(--ink);">
+  <div style="max-width:1280px;margin:0 auto;padding-bottom:52px;">
+    <div style="margin-bottom:4px;">
+      <div class="section-eyebrow" style="color:rgba(255,255,255,.5);">All Programs</div>
+    </div>
+    <h1 style="font-family:'Fraunces',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:#fff;letter-spacing:-.03em;margin-bottom:10px;">Browse <em style="color:#38bdf8;">All Courses</em></h1>
+    <p style="font-size:16px;color:rgba(255,255,255,.55);"><%= courses.length %> courses available across <%= departments.length %> departments</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px;">
+  <div class="section-inner">
+    <div class="filter-bar">
+      <button class="filt-btn active" data-filter="all">All Courses</button>
+      <% [...new Set(courses.map(c=>c.department))].forEach(d=>{ %>
+      <button class="filt-btn" data-filter="<%= d %>"><%= d %></button>
+      <% }) %>
+    </div>
+    <div class="courses-grid">
+      <% const grads=['g1','g2','g3','g4','g5','g6']; courses.forEach((c,i)=>{ %>
+      <a href="/courses/<%= c.slug %>" class="course-card" data-dept="<%= c.department %>">
+        <div class="course-thumb <%= grads[i%6] %>">
+          <span><%= c.icon %></span>
+          <span class="course-dept-badge"><%= c.department %></span>
+        </div>
+        <div class="course-body">
+          <div class="course-title"><%= c.title %></div>
+          <div class="course-meta">
+            <span class="cmeta">⏱ <%= c.duration %></span>
+            <span class="cmeta">📶 <%= c.level %></span>
+            <span class="cmeta">🎬 <%= c.lessons.length %></span>
+          </div>
+          <p class="course-desc"><%= c.description.slice(0,80) %>...</p>
+          <div class="course-foot">
+            <div class="course-price">৳ <%= parseInt(c.price).toLocaleString() %></div>
+            <span class="btn-enroll-sm">View →</span>
+          </div>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer', {settings}) %>
